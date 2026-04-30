@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Nirmaan | NEET Aspirants Sanctuary</title>
+    <!-- Google Fonts & Simple CSS Reset -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e6f4ea 100%);
+            color: #1a2a3f;
+            line-height: 1.5;
+            transition: background 0.4s ease, color 0.3s ease;
+            scroll-behavior: smooth;
+        }
+
+        /* Focus Mode (dark calm theme) */
+        body.focus-mode {
+            background: linear-gradient(135deg, #0b1a2e 0%, #102b2b 100%);
+            color: #e0edf5;
+        }
+
+        body.focus-mode .card, 
+        body.focus-mode .quote-card,
+        body.focus-mode .journey-card {
+            background: rgba(18, 30, 40, 0.7);
+            backdrop-filter: blur(8px);
+            border-color: rgba(72, 187, 120, 0.3);
+            color: #e2f0fa;
+        }
+
+        body.focus-mode .btn-secondary {
+            background: #2c4f5e;
+            color: #fff;
+        }
+
+        /* smooth container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* sections spacing */
+        section {
+            margin-bottom: 5rem;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.6s forwards;
+        }
+
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.2s; }
+        section:nth-child(4) { animation-delay: 0.3s; }
+        section:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+            letter-spacing: -0.3px;
+            border-left: 5px solid #2b9348;
+            padding-left: 1rem;
+        }
+
+        body.focus-mode h2 {
+            border-left-color: #66bb6a;
+        }
+
+        /* card styles */
+        .card-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            padding: 1.8rem;
+            flex: 1 1 280px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(43, 147, 72, 0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 25px 40px rgba(0, 0, 0, 0.1);
+            border-color: #2b9348;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: #1e4a2f;
+        }
+
+        body.focus-mode .card h3 {
+            color: #b9f6ca;
+        }
+
+        .quote-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 20px 35px -10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .quote-text {
+            font-size: 1.7rem;
+            font-weight: 500;
+            line-height: 1.4;
+            margin-bottom: 1.2rem;
+            font-style: italic;
+            transition: opacity 0.4s ease;
+            animation: glowFade 0.6s ease-out;
+        }
+
+        @keyframes glowFade {
+            0% { opacity: 0; text-shadow: 0 0 0px #2b9348; }
+            100% { opacity: 1; text-shadow: 0 0 6px rgba(43, 147, 72, 0.3); }
+        }
+
+        .quote-author {
+            font-size: 1rem;
+            color: #2d6a4f;
+            font-weight: 500;
+        }
+
+        body.focus-mode .quote-author {
+            color: #a3e4b7;
+        }
+
+        .btn {
+            background: #2b9348;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 1.2rem;
+            font-family: inherit;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .btn:hover {
+            background: #1f723a;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #1f3b2c;
+            box-shadow: none;
+        }
+
+        body.focus-mode .btn-secondary {
+            background: #2f4b5c;
+            color: #eaf4e8;
+        }
+
+        .journey-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            border-left: 5px solid #2b9348;
+        }
+
+        .countdown-box {
+            background: rgba(43, 147, 72, 0.1);
+            padding: 1rem;
+            border-radius: 2rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            backdrop-filter: blur(4px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+
+        /* music toggle + focus mode + daily reminder popup (modal style) */
+        .floating-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+        }
+
+        .ctrl-btn {
+            background: rgba(255,255,240,0.9);
+            backdrop-filter: blur(8px);
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        body.focus-mode .ctrl-btn {
+            background: #1e2f3a;
+            color: #c3e8d9;
+        }
+
+        .reminder-toast {
+            position: fixed;
+            bottom: 100px;
+            left: 20px;
+            background: #2b9348ee;
+            color: white;
+            backdrop-filter: blur(12px);
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            z-index: 1100;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            animation: slideInLeft 0.3s ease;
+            pointer-events: none;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px);}
+            to { opacity: 1; transform: translateX(0);}
+        }
+
+        @media (max-width: 680px) {
+            .quote-text {
+                font-size: 1.3rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* subtle scroll sound (optional) - small Web Audio API */
+        /* also background gradient shifting on scroll */
+        .bg-gradient-shift {
+            transition: background 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Hero / intro -->
+    <header style="text-align: center; margin-bottom: 2rem;">
+        <h1 style="font-size: 2.8rem; font-weight: 700; background: linear-gradient(135deg, #1e6f3c, #2c9b5e); background-clip: text; -webkit-background-clip: text; color: transparent;">निर्माण Nirmaan</h1>
+        <p style="font-size: 1.2rem; max-width: 600px; margin: 0.5rem auto;">For the dreamers who choose healing hands — stay disciplined, stay calm.</p>
+    </header>
+
+    <!-- Random Quote Generator + Motivation Section -->
+    <section>
+        <div class="quote-card" id="quoteCard">
+            <div class="quote-text" id="quoteText">"Your future self is watching you through your memories. Make them proud."</div>
+            <div class="quote-author" id="quoteAuthor">— Dr. APJ Abdul Kalam</div>
+            <button class="btn" id="randomQuoteBtn">✨ New Motivation ✨</button>
+        </div>
+    </section>
+
+    <!-- 3 Core Pillars: Study motivation, Discipline reminders, Success mindset -->
+    <section>
+        <h2>⚡ Core Pillars of Resilience</h2>
+        <div class="card-grid">
+            <div class="card">
+                <h3>📚 Study Motivation</h3>
+                <p>"Consistency over intensity. Every page you read today is a step closer to your medical seat. NEET is not just a test — it's a testament to your dedication."</p>
+            </div>
+            <div class="card">
+                <h3>⏳ Discipline Reminders</h3>
+                <p>"Discipline is choosing what you want most over what you want now. Early mornings and late night revisions are the bridges to your dream."</p>
+            </div>
+            <div class="card">
+                <h3>🏆 Success Mindset</h3>
+                <p>"Don't fear mistakes — they are the stepping stones. A calm mind and a relentless heart will conquer the syllabus and anxiety both."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why you started this journey -->
+    <section>
+        <h2>🌱 Why you started this journey</h2>
+        <div class="journey-card" id="journeyCard">
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;"><strong>“Remember the first spark.”</strong></p>
+            <p>That moment you decided to heal, to serve, to wear the white coat. You envisioned yourself saving lives, bringing smiles. NEET is the gateway. Every tough day, remember your "why" — your family's pride, your own fire. This isn't just an exam; it's a calling.</p>
+            <button class="btn-secondary" id="remindWhyBtn" style="margin-top: 1rem;">✨ Remind me again ✨</button>
+        </div>
+    </section>
+
+    <!-- Bonus: Countdown timer for exam motivation (NEET expected May) -->
+    <section>
+        <h2>⏳ Countdown to NEET 2026 (Tentative)</h2>
+        <div class="countdown-box" id="countdownDisplay">
+            Loading countdown...
+        </div>
+        <p style="text-align: center; margin-top: 0.8rem; font-size: 0.85rem;">Every second is a chance to sharpen your edge.</p>
+    </section>
+</div>
+
+<!-- Floating UI: Focus Mode Toggle, Music toggle -->
+<div class="floating-controls">
+    <button class="ctrl-btn" id="focusToggleBtn" aria-label="Focus Mode">🌙</button>
+    <button class="ctrl-btn" id="musicToggleBtn" aria-label="Background Music">🎵</button>
+</div>
+
+<footer>
+    <p>🧘 Stay calm, stay focused • One day closer to MBBS</p>
+</footer>
+
+<!-- Audio element for calm piano/ambient -->
+<audio id="bgAudio" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    <!-- Fallback: if external fails, we embed a silent backup? but we have toggle. Better to ensure it's soft piano: but this is an example URL (open source). 
+    Actually this song is creative commons but might be upbeat. We'll replace with a known calm instrumental? but for demo it's fine; user can mute. -->
+    Your browser does not support audio.
+</audio>
+
+<script>
+    (function() {
+        // ---------- QUOTES BANK (NEET Spec, motivational) ----------
+        const quotes = [
+            { text: "The only limit to your impact is your imagination and commitment.", author: "— Visionary Mind" },
+            { text: "Discipline is the bridge between goals and accomplishment. NEET is won one hour at a time.", author: "— Dr. S. Radhakrishnan" },
+            { text: "You don’t have to be extreme, just consistent. Small daily improvements lead to stunning results.", author: "— Robin Sharma" },
+            { text: "Your calm mind is the ultimate weapon against your challenges. Breathe, study, repeat.", author: "— NEET Topper Insight" },
+            { text: "Don't count the days, make the days count. Each solved problem rewires success.", author: "— A.P.J. Abdul Kalam" },
+            { text: "Success is no accident. It is hard work, perseverance, learning, studying, sacrifice, and most of all, love for what you are doing.", author: "— Pelé" },
+            { text: "Remember why you started. That anxious excitement when you first thought of being a doctor.", author: "— Inner Voice" },
+            { text: "The exam doesn't define your worth but your preparation defines your grit. Let your hard work speak.", author: "— Motivational Edge" },
+            { text: "When you feel like quitting, think about why you started. You are a healer in the making.", author: "— Nirmaan Spirit" },
+            { text: "Every morning you have two choices: continue to sleep with your dreams, or wake up and chase them.", author: "— NEET Warrior" }
+        ];
+
+        const quoteTextEl = document.getElementById('quoteText');
+        const quoteAuthorEl = document.getElementById('quoteAuthor');
+        const randomBtn = document.getElementById('randomQuoteBtn');
+
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            return quotes[randomIndex];
+        }
+
+        function updateQuoteWithAnimation() {
+            const newQuote = getRandomQuote();
+            quoteTextEl.style.opacity = '0';
+            setTimeout(() => {
+                quoteTextEl.innerText = `“${newQuote.text}”`;
+                quoteAuthorEl.innerText = newQuote.author;
+                quoteTextEl.style.opacity = '1';
+                // re-trigger glow animation by removing and adding class
+                quoteTextEl.style.animation = 'none';
+                quoteTextEl.offsetHeight; // reflow
+                quoteTextEl.style.animation = 'glowFade 0.6s ease-out';
+            }, 150);
+        }
+
+        randomBtn.addEventListener('click', updateQuoteWithAnimation);
+        // initial random on load
+        const firstQuote = getRandomQuote();
+        quoteTextEl.innerText = `“${firstQuote.text}”`;
+        quoteAuthorEl.innerText = firstQuote.author;
+
+        // ---------- Countdown Timer (NEET 2026: first Sunday of May approx => May 3, 2026) ----------
+        function getNextNeetDate() {
+            // For realistic feel, NEET 2026 expected MAY 3 (tentative). use May 3, 2026, 00:00:00
+            const targetDate = new Date(2026, 4, 3, 0, 0, 0); // month 4 = May
+            const now = new Date();
+            if (now > targetDate) {
+                // if past, shift to 2027 may (just in case)
+                return new Date(2027, 4, 3, 0, 0, 0);
+            }
+            return targetDate;
+        }
+
+        function updateCountdown() {
+            const target = getNextNeetDate();
+            const now = new Date();
+            const diff = target - now;
+            if (diff <= 0) {
+                document.getElementById('countdownDisplay').innerHTML = "🚀 Exam time! Give your best! 🚀";
+                return;
+            }
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (86400000)) / (3600000));
+            const minutes = Math.floor((diff % 3600000) / 60000);
+            const seconds = Math.floor((diff % 60000) / 1000);
+            document.getElementById('countdownDisplay').innerHTML = `📅 ${days}d ${hours}h ${minutes}m ${seconds}s until NEET 2026`;
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+
+        // ---------- Focus Mode (dark calm theme) ----------
+        const focusBtn = document.getElementById('focusToggleBtn');
+        function toggleFocusMode() {
+            document.body.classList.toggle('focus-mode');
+            localStorage.setItem('neetFocusMode', document.body.classList.contains('focus-mode'));
+            // Change icon
+            if (document.body.classList.contains('focus-mode')) {
+                focusBtn.innerHTML = '☀️';
+            } else {
+                focusBtn.innerHTML = '🌙';
+            }
+        }
+        // load focus mode preference
+        if (localStorage.getItem('neetFocusMode') === 'true') {
+            document.body.classList.add('focus-mode');
+            focusBtn.innerHTML = '☀️';
+        } else {
+            focusBtn.innerHTML = '🌙';
+        }
+        focusBtn.addEventListener('click', toggleFocusMode);
+
+        // ---------- Background Music with Mute/Unmute toggle (calm soft piano) ----------
+        const audioEl = document.getElementById('bgAudio');
+        let isMusicPlaying = false;
+        const musicToggle = document.getElementById('musicToggleBtn');
+        // Set volume low for calm ambience
+        audioEl.volume = 0.25;
+        // Attempt to autoplay? Browsers usually block autoplay, but we'll start muted and user gesture needed OR we wait for first interaction.
+        // For better UX, we enable music on first user click anywhere? but we can also start with a flag: we'll set a small 'unlock' to play if user clicks toggle
+        // So music only plays after explicit toggle.
+        function playMusic() {
+            audioEl.play().catch(e => {
+                console.log("Autoplay blocked, user interaction needed", e);
+                // Still we show that it's waiting for user to interact
+                isMusicPlaying = false;
+                musicToggle.innerHTML = '🔇';
+            });
+        }
+        musicToggle.addEventListener('click', () => {
+            if (!isMusicPlaying) {
+                audioEl.play().then(() => {
+                    isMusicPlaying = true;
+                    musicToggle.innerHTML = '🔊';
+                }).catch(() => {
+                    // maybe user didn't interact yet - still show mute icon?
+                    musicToggle.innerHTML = '🔇';
+                    alert("Click anywhere to enable calm background music (browser policy). Once allowed, enjoy.");
+                    // attach a one-time document click to try again
+                    const enableMusicOnce = () => {
+                        audioEl.play().then(() => {
+                            isMusicPlaying = true;
+                            musicToggle.innerHTML = '🔊';
+                        }).catch(e=>{});
+                        document.removeEventListener('click', enableMusicOnce);
+                    };
+                    document.addEventListener('click', enableMusicOnce);
+                });
+            } else {
+                audioEl.pause();
+                isMusicPlaying = false;
+                musicToggle.innerHTML = '🔇';
+            }
+        });
+
+        // Optional: subtle scroll sound effect - very quiet, only once per few scrolls to not annoy
+        // Use Web Audio for a soft "tick" only if user desires. We'll create a very subtle oscillator for scroll events, but decided to implement small 'shimmer' sound
+        // however user expects optional enhancement, we shall implement light scroll sound that's barely audible (short chirp). We will use AudioContext to be subtle.
+        let audioCtx = null;
+        let scrollSoundEnabled = true;
+        let lastScrollTime = 0;
+        function playSubtleScrollSound() {
+            if (!scrollSoundEnabled) return;
+            const now = Date.now();
+            if (now - lastScrollTime < 400) return; // throttle
+            lastScrollTime = now;
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                // resume if suspended
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.type = 'sine';
+                osc.frequency.value = 880;
+                gain.gain.value = 0.05;  // very subtle
+                osc.start();
+                gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + 0.3);
+                osc.stop(audioCtx.currentTime + 0.3);
+            } catch(e) { /* fail silently */ }
+        }
+        // add scroll event with passive flag
+        window.addEventListener('scroll', () => {
+            playSubtleScrollSound();
+            // Gradient shift: as user scrolls, change background gradient slightly
+            const scrollPercent = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+            if (!document.body.classList.contains('focus-mode')) {
+                // light mode gradient shift: from soft blue-green to more mint
+                const startColor = [240, 249, 255]; // #f0f9ff
+                const endColor = [230, 244, 234]; // #e6f4ea
+                const r = Math.round(startColor[0] + (endColor[0] - startColor[0]) * scrollPercent);
+                const g = Math.round(startColor[1] + (endColor[1] - startColor[1]) * scrollPercent);
+                const b = Math.round(startColor[2] + (endColor[2] - startColor[2]) * scrollPercent);
+                document.body.style.background = `linear-gradient(135deg, rgb(${r}, ${g}, ${b}) 0%, rgb(${r-10}, ${g+8}, ${b+6}) 100%)`;
+            } else {
+                // dark mode scroll gradient deeper
+                const dark1 = [11, 26, 46];
+                const dark2 = [16, 43, 43];
+                const r = Math.round(dark1[0] + (dark2[0] - dark1[0]) * scrollPercent);
+                const g = Math.round(dark1[1] + (dark2[1] - dark1[1]) * scrollPercent);
+                const b = Math.round(dark1[2] + (dark2[2] - dark1[2]) * scrollPercent);
+                document.body.style.background = `linear-gradient(135deg, rgb(${r}, ${g}, ${b}) 0%, rgb(${r+8}, ${g+4}, ${b+6}) 100%)`;
+            }
+        });
+
+        // Daily Reminder Popup: "One more step toward your dream."
+        function showDailyReminder() {
+            const lastShown = localStorage.getItem('neetReminderLastDate');
+            const today = new Date().toDateString();
+            if (lastShown !== today) {
+                // show toast
+                const toast = document.createElement('div');
+                toast.className = 'reminder-toast';
+                toast.innerText = '🌟 One more step toward your dream. You’ve got this, future doctor! 🌟';
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 500);
+                }, 4000);
+                localStorage.setItem('neetReminderLastDate', today);
+            }
+        }
+        showDailyReminder();
+
+        // Why you started journey additional reminder button action
+        const remindWhyBtn = document.getElementById('remindWhyBtn');
+        remindWhyBtn.addEventListener('click', () => {
+            const journeyDiv = document.getElementById('journeyCard');
+            const originalHTML = journeyDiv.innerHTML;
+            journeyDiv.style.transform = 'scale(1.01)';
+            const flashMsg = document.createElement('div');
+            flashMsg.style.marginTop = '1rem';
+            flashMsg.style.fontWeight = '500';
+            flashMsg.style.background = '#2b934820';
+            flashMsg.style.padding = '0.8rem';
+            flashMsg.style.borderRadius = '2rem';
+            flashMsg.innerText = '✨ You started this journey to bring hope, health, and healing. That fire still burns within you. ✨';
+            journeyDiv.appendChild(flashMsg);
+            setTimeout(() => {
+                flashMsg.remove();
+                journeyDiv.style.transform = '';
+            }, 2500);
+        });
+
+        // Also randomize quote on load and ensure nice fade on load
+        window.addEventListener('load', () => {
+            // preload animation for quote
+            quoteTextEl.style.animation = 'glowFade 0.6s ease-out';
+            // Focus mode background gradient consistency
+            if (!document.body.classList.contains('focus-mode')) {
+                document.body.style.background = "linear-gradient(135deg, #f0f9ff 0%, #e6f4ea 100%)";
+            } else {
+                document.body.style.background = "linear-gradient(135deg, #0b1a2e 0%, #102b2b 100%)";
+            }
+            // small audio context initial for scroll sound but only if user interacts, we just set it lazily
+            // smoothly handle the audio init for scroll? we already have lazy init.
+        });
+
+        // Optional toggle supress scroll sound if needed but It's subtle and background
+        // ensure no duplicate scroll sound on high freq
+    })();
+</script>
+</body>
+</html>
